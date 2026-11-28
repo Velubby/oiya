@@ -36,6 +36,12 @@
             </intent-filter>
         </activity>
 
+        <provider
+            android:name=".CaptureProvider"
+            android:authorities="${applicationId}.capture_provider"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+
         <!-- native_geofence -->
         <receiver
             android:name="com.chunkytofustudios.native_geofence.receivers.NativeGeofenceBroadcastReceiver"
@@ -74,6 +80,9 @@
     </application>
 
     <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="geo" />
