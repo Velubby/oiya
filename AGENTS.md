@@ -17,7 +17,7 @@ Catch a thought, a photo, or a place now. Get it back at the right time or place
 - Flutter, Riverpod 2, Hive CE.
 - Two Hive boxes: `oiyas`, `places`. Store plain maps.
 - `native_geofence` for Near triggers. `flutter_local_notifications` for Time triggers.
-- `geolocator` for position and permissions. `image_picker` for the system camera.
+- `geolocator` for position and permissions. The system camera via a native capture intent.
 - Photos live in app documents, compressed, referenced by path.
 - Geofence callbacks run in a headless engine. Use the JSON sidecar in
   `oiya_geofences/`; never open Hive there.

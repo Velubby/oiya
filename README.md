@@ -23,7 +23,7 @@ No accounts, analytics, network calls, journal, habits, streaks, or editing in v
 - `native_geofence` for Near triggers, with a JSON sidecar for the headless callback.
 - `flutter_local_notifications` for Time triggers, using inexact alarms.
 - `geolocator` for position and permissions.
-- `image_picker` for the system camera.
+- The system camera via a native capture intent.
 - Photos are compressed into app documents and referenced by path.
 
 ## Structure
