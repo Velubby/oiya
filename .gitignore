@@ -8,6 +8,10 @@
 .history
 .DESIGN.md
 
+# Local agent skills and editor settings
+.agents/
+.vscode/
+
 
 
 # Flutter repo-specific
