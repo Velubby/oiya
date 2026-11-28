@@ -36,7 +36,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Future<void> _park() async {
     final saved = await showParkSheet(context);
     if (!mounted || !saved) return;
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('parked. find it when you’re close.')));
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("parked. find it when you're close.")));
   }
 
   Future<void> _done(String id) async {
