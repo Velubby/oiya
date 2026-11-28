@@ -57,7 +57,7 @@ class _FindSectionState extends State<FindSection> {
                   children: [
                     const MonoLabel('find'),
                     const Spacer(),
-                    if (distance != null) MonoLabel(distanceLabel(distance)),
+                    if (distance != null) Text(distanceLabel(distance), style: OiyaType.label(colors)),
                   ],
                 ),
                 const SizedBox(height: OiyaSpace.sm),
