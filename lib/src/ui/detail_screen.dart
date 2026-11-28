@@ -106,6 +106,7 @@ class _Detail extends ConsumerWidget {
     messenger.showSnackBar(
       SnackBar(
         content: const Text('done.'),
+        persist: false,
         action: SnackBarAction(label: 'undo', onPressed: () => controller.restore(oiya.id)),
       ),
     );

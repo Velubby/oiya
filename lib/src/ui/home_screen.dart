@@ -46,6 +46,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: const Text('done.'),
+        persist: false,
         action: SnackBarAction(label: 'undo', onPressed: () => controller.restore(id)),
       ),
     );
