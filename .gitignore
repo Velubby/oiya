@@ -12,6 +12,10 @@
 .agents/
 .vscode/
 
+# IntelliJ / Android Studio
+.idea/
+*.iml
+
 
 
 # Flutter repo-specific
