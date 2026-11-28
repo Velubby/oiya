@@ -6,7 +6,7 @@ Draft v0.2 · 28 November 2026 · Android-first personal project · Rework of th
 
 oiya is a minimalist memory tool for the moment you remember something you forgot. The name comes from the reflex word "oiya!" (Indonesian for "oh right!"). The app does two jobs: **catch** a thought, photo, or place in two taps, and **return** it at the moment it matters, such as when you walk back toward your parked car.
 
-One-line purpose: *Catch the oiya moment, return it at the right time and place.*
+One-line purpose: *Catch a thought, photo, or place. Return it by time or place.*
 
 ## 2. Problem
 
@@ -61,7 +61,7 @@ Everything in the app is one item type, an **oiya**. All fields are optional, so
 - **FR-1 Quick capture.** One screen with a text field and a camera button. Saving takes at most two taps.
 - **FR-2 Parking pin preset.** One action that opens the camera, records GPS with accuracy, optional level/zone field, adds a Near trigger and a 24-hour expiry.
 - **FR-3 Open items list.** Shows active oiyas with photo thumbnail, note, and age. Swipe to mark done.
-- **FR-4 Find mode.** For items with GPS: distance, compass arrow, and a Navigate button that opens the system maps app through a `geo:` link.
+- **FR-4 Find mode.** For items with GPS: distance and a Navigate button that opens the system maps app through a `geo:` link.
 - **FR-5 Time trigger.** Schedule a local notification at a chosen time.
 - **FR-6 Near trigger.** Notify when the user enters a 150 to 200 m radius around a saved or pinned location, using the OS geofencing API.
 - **FR-7 Auto-expiry.** Items with an expiry are removed after it passes.
@@ -118,7 +118,7 @@ Storage: two local Hive CE boxes (`oiyas`, `places`). Photos live in app storage
 - **Near triggers:** `native_geofence` `1.5.1` (minSdk 24). It re-registers after reboot and app update. The headless callback reads a per-geofence JSON sidecar, never Hive.
 - **Time triggers:** `flutter_local_notifications` `22.3.3` with `AndroidScheduleMode.inexactAllowWhileIdle`, so no exact-alarm permission.
 - **Photos:** `image_picker` system camera, compressed to about 1600 px and quality 72.
-- **Location:** `geolocator` with `permission_handler` for the foreground/background permission flow.
+- **Location:** `geolocator` for position and the foreground/background permission flow. If Android 11+ grants only while-in-use, point the user to app settings for "allow all the time".
 - **Find:** distance and a `geo:` link through `url_launcher`. No compass in v1.
 
 ## 12. Permissions and Platform Constraints
