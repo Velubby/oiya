@@ -16,6 +16,10 @@
 .idea/
 *.iml
 
+# Docs and local skill tooling
+*.md
+skills-lock.json
+
 
 
 # Flutter repo-specific
