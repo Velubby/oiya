@@ -32,8 +32,8 @@ custom maps, address search, iOS, web, desktop.
 ## Surface
 
 One home screen: a short intro, capture, then open items. A read-only detail
-screen. A Find screen for items with GPS. Bottom sheets for near/place choices.
-No tabs. No edit sheet in v1; recapture to change something.
+screen with a Find section for items with GPS. Bottom sheets for near/place
+choices. No tabs. No edit sheet in v1; recapture to change something.
 
 ## Visual direction
 
@@ -53,7 +53,7 @@ Examples:
 - `Remember this.`
 - `What shouldn't you forget?`
 - `Nothing on your mind.`
-- `Oiya!`
+- `oiya!`
 - `You're close.`
 
 ## Constraints

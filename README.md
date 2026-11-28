@@ -1,180 +1,72 @@
-# 🪐 OIYA — External Memory System
+# oiya
 
-[![Flutter Version](https://img.shields.io/badge/Flutter-3.44.0+-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart Version](https://img.shields.io/badge/Dart-3.12.0+-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Windows-000000?style=for-the-badge)](https://flutter.dev)
-[![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge)](LICENSE)
+Catch a thought, a photo, or a place. Get it back at the right time or place.
 
-**OIYA** is a premium, retro-styled external memory system and interactive habit builder designed to help users capture thoughts, build consistent habits, and track schedules. Combining tactile retro elements (like a simulated Polaroid camera) with modern productivity mechanics (like Duolingo-style streaks and smart exam scheduling), OIYA focuses on speed, simplicity, and delight.
+oiya is a private, offline Android app for the moment you remember something you forgot. One item type, optional fields, two jobs: catch it fast and return it when it matters.
 
----
+## What it does
 
-## 🎨 Core Philosophy & Design
+- **Catch** a note, a photo, or both in one screen.
+- **Return by time** with a local notification.
+- **Return by place** with a native geofence around a saved place or your current spot.
+- **Park** records the camera, GPS, optional level/zone, a Near trigger, and a 24-hour expiry in one action.
+- **Find** shows distance and opens the system maps app. No compass in v1.
+- **Done** hides an item immediately, with undo. Done and expired items are purged after 24 hours.
+- **Still here** extends a parking pin by another 24 hours.
 
-* **Zero-Lag Capture**: Capture fleeting thoughts in seconds with a keyboard-first, frictionless interface.
-* **Tactile Interactions**: Immersive tactile and visual feedback including retro sound simulation concepts, realistic camera flash overlays, and custom light haptic feedback.
-* **Humorous Delight**: Simulates task verification with whimsical vector doodles instead of heavy binary storage, keeping the codebase ultra-efficient.
-* **Offline-First Privacy**: Your thoughts, schedules, and photos stay entirely on your device with local Hive DB storage.
+No accounts, analytics, network calls, journal, habits, streaks, or editing in v1. To change an item, catch it again.
 
----
+## Stack
 
-## 🚀 Key Feature Modules
+- Flutter, Riverpod 2, Hive CE.
+- Two Hive boxes: `oiyas` and `places`, storing plain maps.
+- `native_geofence` for Near triggers, with a JSON sidecar for the headless callback.
+- `flutter_local_notifications` for Time triggers, using inexact alarms.
+- `geolocator` for position and permissions.
+- `image_picker` for the system camera.
+- Photos are compressed into app documents and referenced by path.
 
-### 1. Memory Vault & Journal
-* **Quick Capture Panel**: Instantly log text memories, quotes, or thoughts.
-* **Vault Stream**: Chronological feed of memories featuring full-text fuzzy search and custom date grouping.
-* **Memory Resurfacing**: An intelligent system that resurfaces notes from exactly 7, 14, and 30 days ago to reinforce past learnings.
-
-### 2. Gamified Habit Streak System
-* **Unified Activity Tracking**: Log a journal entry or complete a scheduled task to keep your daily streak alive.
-* **Card-Level Flame Badges**: Interactive `🔥 Xd` flame badges displayed on each habit card.
-* **Consistency Sheets**: Tapping a streak badge opens an analytical bottom sheet containing:
-  * **Completions Metric**: Lifetime completion count.
-  * **14-Day Completion Rate**: Total successful days divided by scheduled days.
-  * **Visual Calendar Grid**: A 2x7 color-coded matrix tracking the last 14 days:
-    * 🟢 **Checkmark (Green)**: Completed.
-    * 🟡 **Pulsing Dot (Orange)**: Pending today.
-    * 🔴 **Cross (Red)**: Missed scheduled day.
-    * ⚪ **Dash (Muted)**: Scheduled off-day.
-
-### 3. Retro Polaroid Proof Verification
-* **Simulated Retro Viewfinder**: Real-time camera guides, mock ISO / shutter speed metrics, active flash fading, and Polaroid print-out slide animations.
-* **Vector Doodle Renderer**: The app dynamically draws a vector representation of your task (e.g. draws a bed for `"Clean the bed"`, books for `"Study"`) as "Polaroid photos", keeping file size to minimal string coordinates.
-* **Convenience Bypass**: Skip the camera verification path at any time to mark the habit complete immediately.
-
-### 4. Smart Exam Prep Mode
-* **T-1 Day Scheduling**: Enter your exam dates, and OIYA automatically schedules prep habits exactly **1 day before** each exam date.
-* **Dynamic Calendar Feeds**: Interactive chips let you manage upcoming exam sessions with clean, real-time recalculations.
-
----
-
-## 🛠️ Technology Stack & Architecture
-
-* **Framework**: [Flutter](https://flutter.dev) (v3.44.0 stable)
-* **State Management**: [Riverpod](https://riverpod.dev) (highly decoupled, reactive, testable provider tree)
-* **Database**: [Hive](https://pub.dev/packages/hive) (fast, type-safe, lightweight local key-value storage)
-* **Styling**: `OiyaStyles` vanilla design token system (Midnight Indigo palette, custom typography scale, dark mode compatibility)
-* **Formatting & Time**: [Intl](https://pub.dev/packages/intl) for locale-aware date styling.
-
-### Architecture Data Flow
-```mermaid
-graph TD
-    %% UI Layer
-    UI[Flutter Shell & Pages]
-    BottomSheet[Streak Details Sheet]
-    CameraView[RetroCameraView]
-    
-    %% Riverpod Controllers
-    MemoryCtrl[MemoryController]
-    ReminderCtrl[ReminderController]
-    ThemeCtrl[ThemeModeController]
-    
-    %% Repository Layer
-    MemRepo[HiveMemoryRepository]
-    RemRepo[HiveReminderRepository]
-    ThemeRepo[HiveThemeRepository]
-    
-    %% Local DB
-    Hive[(Hive Local Boxes)]
-
-    %% Connections
-    UI -->|Triggers Sheets| BottomSheet
-    UI -->|Captures Photo| CameraView
-    
-    UI -.->|Reads state| MemoryCtrl
-    UI -.->|Reads state| ReminderCtrl
-    UI -.->|Reads state| ThemeCtrl
-    
-    MemoryCtrl -->|Calls CRUD| MemRepo
-    ReminderCtrl -->|Calls CRUD| RemRepo
-    ThemeCtrl -->|Saves settings| ThemeRepo
-    
-    MemRepo -->|Read/Write| Hive
-    RemRepo -->|Read/Write| Hive
-    ThemeRepo -->|Read/Write| Hive
-```
-
----
-
-## 📂 Repository Structure
+## Structure
 
 ```
 lib/
-├── main.dart                          # Startup configuration, Hive adapters & DB migrations
+├── main.dart                    # Hive setup, box wipe, service init
 └── src/
-    ├── app.dart                       # Root Material/Cupertino app config and theme bindings
-    ├── features/
-    │   ├── memory/                    # Feature Core Layer
-    │   │   ├── memory_note.dart       # Note entity schemas
-    │   │   ├── memory_repository.dart # Hive adapters for notes
-    │   │   ├── memory_controller.dart # Note state state management
-    │   │   ├── reminder.dart          # Habit schemas (completion & schedule dates)
-    │   │   ├── reminder_repository.dart # Hive adapters for habits
-    │   │   ├── reminder_controller.dart # Habit & Exam scheduler controller
-    │   │   └── streak_controller.dart # Global streak computer
-    │   └── settings/
-    │       ├── theme_repository.dart  # Persisted theme configurations
-    │       └── theme_mode_controller.dart # Active theme switcher
-    └── ui/                            # View presentation layer
-        ├── main_shell.dart            # Main navigation shell, Tab Controllers, Streak Sheet
-        └── retro_camera_view.dart     # Mock retro lens viewfinder & doodle generator
+    ├── app.dart                 # MaterialApp, themes, notification taps
+    ├── data/                    # Controllers and providers
+    ├── models/                  # Oiya, Place, triggers
+    ├── services/                # Geofences, notifications, photos, location
+    ├── theme/tokens.dart        # All colors, spacing, and type
+    ├── ui/                      # Home, capture, detail, Find, sheets
+    └── util/                    # Formatting and geo links
 ```
 
----
+All colors, spacing, and type come from `lib/src/theme/tokens.dart`. Keep files under about 200 lines and the app under about 2,000 nonblank Dart lines.
 
-## ⚡ Getting Started
+## Run
 
-### Prerequisites
+Requires Flutter with Dart 3.12+ and Android SDK 24+.
 
-* [Flutter SDK](https://docs.flutter.dev/get-started/install) (`>= 3.44.0`)
-* [Dart SDK](https://dart.dev/get-started) (`>= 3.12.0`)
-* Active Android Emulator, iOS Simulator, or Desktop device.
+```sh
+flutter pub get
+flutter run
+```
 
-### Setup & Run
+## Check
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/your-username/oiya.git
-   cd oiya
-   ```
+```sh
+flutter analyze
+flutter test
+```
 
-2. **Retrieve dependencies:**
-   ```bash
-   flutter pub get
-   ```
+## Permissions
 
-3. **Check environment status:**
-   ```bash
-   flutter doctor
-   ```
+- Camera: only when you take a photo.
+- Notifications: only when you add a Time trigger.
+- Location: for parking and Near triggers. Background "allow all the time" is needed for geofences to fire while the app is closed.
 
-4. **Compile and run in debug mode:**
-   ```bash
-   # Run on any available device
-   flutter run
-   
-   # Specific targets
-   flutter run -d emulator-5554    # Target specific Android emulator
-   flutter run -d chrome           # Target Web client
-   flutter run -d windows          # Target Windows desktop App
-   ```
+Near triggers use the OS geofencing API and re-register after reboot. The headless callback reads `oiya_geofences/<id>.json` and never opens Hive.
 
-5. **Static Code Quality Checks:**
-   ```bash
-   flutter analyze
-   ```
+## License
 
----
-
-## 💾 Database Migrations & Cleanups
-
-OIYA features a self-healing local database schema. To prevent debug mock completions from filling your clean Memory Vault, the app executes a light migration at launch:
-* Scans the `memories` box.
-* Trims out any entries containing Polaroid placeholder completion strings (e.g. `Verified Polaroid Proof` or `Polaroid #OIYA-`).
-* Keeps user-written memory notes completely untouched.
-
----
-
-## 📄 License
-
-Proprietary Software. All rights reserved.
+Proprietary. All rights reserved.

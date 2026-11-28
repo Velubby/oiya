@@ -97,7 +97,7 @@ One evaluator receives a fired trigger, finds the owning oiya, and shows the not
 - **Two taps to capture.** Triggers are optional chips (`+ Time`, `+ Near here`) and default to none.
 - **One screen of content.** Capture on top, open items below. No tabs unless forced.
 - **Minimalist visuals.** Pure monochrome, no shadows, one type scale, tokens defined in a single file, system light/dark.
-- **Personality in microcopy.** The capture button reads "Oiya!" and notifications sound like the user's own brain nudging them.
+- **Personality in microcopy.** The capture button reads "oiya!" and notifications sound like the user's own brain nudging them.
 - **Photos are for recognition.** Store compressed images locally; resolution only needs to be good enough to recognize a spot.
 
 ## 10. Data Model

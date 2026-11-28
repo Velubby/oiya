@@ -12,10 +12,10 @@ void main() {
     });
 
     test('falls back to level, expiry, near, photo, then oiya', () {
-      expect(Oiya(id: 'a', level: 'L2', createdAt: createdAt).title, 'Parked · L2');
+      expect(Oiya(id: 'a', level: 'L2', createdAt: createdAt).title, 'parked · L2');
       expect(
         Oiya(id: 'a', createdAt: createdAt, expiresAt: createdAt.add(const Duration(hours: 1))).title,
-        'Parked here',
+        'parked here',
       );
       expect(
         Oiya(
@@ -23,9 +23,9 @@ void main() {
           createdAt: createdAt,
           triggers: const [NearTrigger(lat: 1, lng: 2, label: 'home')],
         ).title,
-        'Near home',
+        'near home',
       );
-      expect(Oiya(id: 'a', photoPath: 'photo.jpg', createdAt: createdAt).title, 'Photo');
+      expect(Oiya(id: 'a', photoPath: 'photo.jpg', createdAt: createdAt).title, 'photo');
       expect(Oiya(id: 'a', createdAt: createdAt).title, 'oiya');
     });
 

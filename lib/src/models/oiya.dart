@@ -47,11 +47,11 @@ class Oiya {
     final text = note?.trim();
     if (text != null && text.isNotEmpty) return text;
     final zone = level?.trim();
-    if (zone != null && zone.isNotEmpty) return 'Parked · $zone';
-    if (expiresAt != null) return 'Parked here';
+    if (zone != null && zone.isNotEmpty) return 'parked · $zone';
+    if (expiresAt != null) return 'parked here';
     final near = nearTrigger;
-    if (near != null) return near.label == null ? 'Near here' : 'Near ${near.label}';
-    if (photoPath != null) return 'Photo';
+    if (near != null) return near.label == null ? 'near here' : 'near ${near.label}';
+    if (photoPath != null) return 'photo';
     return 'oiya';
   }
 
